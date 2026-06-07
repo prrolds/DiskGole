@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.HistoricoVendasController"
+      spacing="16" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="HISTORICO DE VENDAS E FATURAMENTO" styleClass="page-title"/>
+    <Label text="ACOMPANHE SUAS VENDAS E DESEMPENHO FINANCEIRO"
+           styleClass="page-subtitle"/>
+
+    <!-- CARD FATURAMENTO -->
+    <VBox styleClass="fat-card" spacing="4">
+        <Label text="FATURAMENTO TOTAL DO DIA" styleClass="fat-card-label"/>
+        <Label fx:id="lblFaturamento" text="R$ 0,00" styleClass="fat-card-value"/>
+    </VBox>
+
+    <!-- FILTROS -->
+    <VBox styleClass="card-light" spacing="8">
+        <Label text="FILTROS DE CONSULTA"
+               style="-fx-font-weight:bold;-fx-font-size:12px;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Cliente:"/>
+            <TextField fx:id="txtCliente" styleClass="search-field"
+                       promptText="Nome do cliente..." prefWidth="200"/>
+            <Label text="De (aaaa-mm-dd):"/>
+            <TextField fx:id="txtDataInicio" styleClass="search-field"
+                       promptText="2026-01-01" prefWidth="120"/>
+            <Label text="Ate:"/>
+            <TextField fx:id="txtDataFim" styleClass="search-field"
+                       promptText="2026-12-31" prefWidth="120"/>
+            <Button text="FILTRAR" styleClass="btn-primary"   onAction="#filtrar"/>
+            <Button text="LIMPAR"  styleClass="btn-secondary" onAction="#limparFiltro"/>
+        </HBox>
+    </VBox>
+
+    <!-- TABELA -->
+    <VBox styleClass="card-light" VBox.vgrow="ALWAYS" spacing="8">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="PEDIDOS FINALIZADOS"
+                   style="-fx-font-weight:bold;-fx-font-size:14px;"/>
+        </HBox>
+        <TableView fx:id="tabelaPedidos" VBox.vgrow="ALWAYS"
+                   styleClass="table-view" maxWidth="Infinity">
+            <columns>
+                <TableColumn fx:id="colId"        text="ID"               prefWidth="80"/>
+                <TableColumn fx:id="colCliente"   text="NOME DO CLIENTE"  prefWidth="230"/>
+                <TableColumn fx:id="colDataHora"  text="DATA / HORA"       prefWidth="160"/>
+                <TableColumn fx:id="colPagamento" text="PAGAMENTO"         prefWidth="150"/>
+                <TableColumn fx:id="colTotal"     text="VALOR TOTAL"       prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="Nenhuma venda registrada ainda."/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

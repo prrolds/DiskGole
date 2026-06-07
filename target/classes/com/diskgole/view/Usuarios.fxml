@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.UsuariosController"
+      spacing="14" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="GERENCIAR USUÁRIOS" styleClass="page-title"/>
+    <Label text="Cadastro em memória (Collection) — dados não persistidos no banco"
+           styleClass="page-subtitle"/>
+
+    <VBox styleClass="card" spacing="6">
+        <Label text="DADOS DO USUÁRIO" styleClass="card-title"/>
+        <HBox spacing="16">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="NOME COMPLETO" styleClass="field-label"/>
+                <TextField fx:id="txtNome" styleClass="text-field-dark"
+                           promptText="Nome completo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="LOGIN" styleClass="field-label"/>
+                <TextField fx:id="txtLogin" styleClass="text-field-dark"
+                           promptText="login de acesso" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="16">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="SENHA" styleClass="field-label"/>
+                <PasswordField fx:id="txtSenha" styleClass="text-field-dark"
+                               maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="2">
+                <Label text="PERFIL" styleClass="field-label"/>
+                <ComboBox fx:id="cbPerfil" styleClass="combo-dark" prefWidth="160"/>
+            </VBox>
+        </HBox>
+        <Label fx:id="lblMsg" text="" style="-fx-font-size: 12px; -fx-padding: 2 0 0 0;"
+               wrapText="true"/>
+        <HBox spacing="12" style="-fx-padding: 8 0 0 0;">
+            <Button text="LIMPAR"    styleClass="btn-secondary" onAction="#limpar"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="ADICIONAR / SALVAR" styleClass="btn-primary" onAction="#adicionar"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBusca" styleClass="search-field"
+                   promptText="Buscar usuário por nome ou login..." HBox.hgrow="ALWAYS"/>
+        <Button text="Buscar"       styleClass="btn-secondary" onAction="#buscar"/>
+        <Button text="Editar"       styleClass="btn-primary"   onAction="#alterar"/>
+        <Button text="Excluir"      styleClass="btn-danger"    onAction="#excluir"/>
+        <Button text="Listar todos" styleClass="btn-secondary" onAction="#listar"/>
+    </HBox>
+
+    <TableView fx:id="tabelaUsuarios" VBox.vgrow="ALWAYS" styleClass="table-view"
+               maxWidth="Infinity">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"     prefWidth="50"/>
+            <TableColumn fx:id="colNome"   text="NOME"   prefWidth="240"/>
+            <TableColumn fx:id="colLogin"  text="LOGIN"  prefWidth="160"/>
+            <TableColumn fx:id="colPerfil" text="PERFIL" prefWidth="120"/>
+            <TableColumn fx:id="colAtivo"  text="ATIVO"  prefWidth="80"/>
+        </columns>
+        <placeholder><Label text="Nenhum usuário na coleção."/></placeholder>
+    </TableView>
+</VBox>

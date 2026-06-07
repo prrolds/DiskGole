@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.CadastroProdutosController"
+      spacing="14" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="CADASTRO DE PRODUTOS" styleClass="page-title"/>
+    <Label text="ADICIONE NOVAS BEBIDAS EM SEU ESTOQUE" styleClass="page-subtitle"/>
+
+    <VBox styleClass="card" spacing="6">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="📦" style="-fx-font-size: 32px; -fx-text-fill: #9c27b0;"/>
+            <VBox>
+                <Label text="DETALHES DO PRODUTO" styleClass="card-title"/>
+                <Label text="Insira as informações do produto abaixo"
+                       style="-fx-text-fill: #aaaaaa; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+
+        <Label text="NOME DO PRODUTO" styleClass="field-label"/>
+        <TextField fx:id="txtNome" styleClass="text-field-dark"
+                   promptText="Ex: Cerveja Heineken 600ml" maxWidth="Infinity"/>
+
+        <HBox spacing="16">
+            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                <Label text="TIPO / CATEGORIA" styleClass="field-label"/>
+                <ComboBox fx:id="cbCategoria" styleClass="combo-dark"
+                          maxWidth="Infinity" promptText="Selecione..."/>
+            </VBox>
+            <VBox spacing="2">
+                <Label text="PREÇO DE VENDA (R$)" styleClass="field-label"/>
+                <TextField fx:id="txtPreco" styleClass="text-field-dark"
+                           promptText="0,00" prefWidth="140"/>
+            </VBox>
+            <VBox spacing="2">
+                <Label text="QUANTIDADE" styleClass="field-label"/>
+                <TextField fx:id="txtQtd" styleClass="text-field-dark"
+                           promptText="0" prefWidth="100"/>
+            </VBox>
+        </HBox>
+
+        <Label text="CÓDIGO DE BARRAS / SKU" styleClass="field-label"/>
+        <TextField fx:id="txtCodigo" styleClass="text-field-dark"
+                   promptText="Ex: 7891149109957" maxWidth="Infinity"/>
+
+        <Label fx:id="lblMsg" text="" style="-fx-font-size: 12px; -fx-padding: 2 0 0 0;"/>
+
+        <HBox spacing="12" style="-fx-padding: 8 0 0 0;">
+            <Button text="CANCELAR / LIMPAR" styleClass="btn-secondary"
+                    onAction="#limpar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="CADASTRAR PRODUTO" styleClass="btn-purple"
+                    onAction="#salvar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBusca" styleClass="search-field"
+                   promptText="Buscar produto por nome, código ou categoria..."
+                   HBox.hgrow="ALWAYS"/>
+        <Button text="Buscar"       styleClass="btn-secondary" onAction="#buscar"/>
+        <Button text="Editar"       styleClass="btn-primary"   onAction="#alterar"/>
+        <Button text="Excluir"      styleClass="btn-danger"    onAction="#excluir"/>
+        <Button text="Listar todos" styleClass="btn-secondary" onAction="#listar"/>
+    </HBox>
+
+    <TableView fx:id="tabelaProdutos" VBox.vgrow="ALWAYS" styleClass="table-view"
+               maxWidth="Infinity">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"             prefWidth="50"/>
+            <TableColumn fx:id="colNome"   text="NOME DO PRODUTO" prefWidth="220"/>
+            <TableColumn fx:id="colCat"    text="CATEGORIA"       prefWidth="130"/>
+            <TableColumn fx:id="colPreco"  text="PREÇO"           prefWidth="100"/>
+            <TableColumn fx:id="colQtd"    text="ESTQ. ATUAL"     prefWidth="100"/>
+            <TableColumn fx:id="colCodigo" text="CÓDIGO/SKU"      prefWidth="160"/>
+            <TableColumn fx:id="colStatus" text="STATUS"          prefWidth="110"/>
+        </columns>
+        <placeholder><Label text="Nenhum produto cadastrado ainda."/></placeholder>
+    </TableView>
+</VBox>

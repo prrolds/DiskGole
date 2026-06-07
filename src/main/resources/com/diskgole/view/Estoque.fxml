@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.EstoqueController"
+      spacing="16" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="CONSULTA DE ESTOQUE" styleClass="page-title"/>
+    <Label text="MONITORE SEU INVENTÁRIO" styleClass="page-subtitle"/>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="📦" style="-fx-font-size: 36px; -fx-text-fill: white;"/>
+            <VBox>
+                <Label text="ESTOQUE DE PRODUTOS" styleClass="card-title"
+                       style="-fx-font-size: 16px;"/>
+                <Label text="DESCRIÇÃO DE PRODUTOS"
+                       style="-fx-text-fill: #c8a96e; -fx-font-weight: bold; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+
+        <TableView fx:id="tabelaEstoque" VBox.vgrow="ALWAYS" styleClass="table-view"
+                   maxWidth="Infinity">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="CÓDIGO DE BARRAS" prefWidth="160"/>
+                <TableColumn fx:id="colNome"   text="NOME DO PRODUTO"  prefWidth="240"/>
+                <TableColumn fx:id="colCat"    text="CATEGORIA"         prefWidth="130"/>
+                <TableColumn fx:id="colPreco"  text="PREÇO"             prefWidth="100"/>
+                <TableColumn fx:id="colQtd"    text="ESTQ. ATUAL"       prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="STATUS"            prefWidth="120"/>
+            </columns>
+            <placeholder><Label text="Nenhum produto no estoque."/></placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- ALERTA ESTOQUE BAIXO -->
+    <HBox fx:id="alertBanner" styleClass="alert-banner" spacing="10" alignment="CENTER_LEFT"
+          visible="false" managed="false">
+        <Label text="⚠" style="-fx-text-fill: #e53935; -fx-font-size: 18px;"/>
+        <Label text="Alerta de estoque baixo" styleClass="alert-text"/>
+        <Label fx:id="lblAlertaMsg" text="" styleClass="alert-text"/>
+    </HBox>
+</VBox>

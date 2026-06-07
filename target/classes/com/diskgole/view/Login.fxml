@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.diskgole.controller.LoginController"
+           stylesheets="@/css/style.css"
+           style="-fx-background-color: #b0b0b0;"
+           prefWidth="800" prefHeight="600">
+
+    <VBox alignment="CENTER" spacing="0">
+        <Label text="LOGIN" styleClass="login-title" style="-fx-padding: 0 0 16 0;"/>
+
+        <VBox styleClass="login-card" spacing="0">
+            <Label text="USUARIO" styleClass="field-label"/>
+            <TextField fx:id="txtLogin" styleClass="text-field-dark" promptText="Usuário"/>
+            <Label text="SENHA" styleClass="field-label"/>
+            <PasswordField fx:id="txtSenha" styleClass="text-field-dark" promptText="Senha"/>
+
+            <Region prefHeight="20"/>
+
+            <Button text="ENTRAR" styleClass="btn-secondary"
+                    onAction="#fazerLogin"
+                    maxWidth="Infinity" style="-fx-padding: 10;"/>
+
+            <Region prefHeight="8"/>
+
+            <Button text="CADASTRAR" styleClass="btn-primary"
+                    onAction="#abrirCadastro"
+                    maxWidth="Infinity" style="-fx-padding: 10;"/>
+
+            <Label fx:id="lblErro" text="" style="-fx-text-fill: #ff6b6b; -fx-font-size: 12px; -fx-padding: 8 0 0 0;" wrapText="true"/>
+        </VBox>
+    </VBox>
+</StackPane>

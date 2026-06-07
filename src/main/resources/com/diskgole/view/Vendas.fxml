@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.VendasController"
+      spacing="16" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="PONTO DE VENDAS" styleClass="page-title"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS" maxHeight="Infinity">
+
+        <!-- ESQUERDA: NOVA VENDA -->
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS"
+              maxWidth="Infinity" maxHeight="Infinity">
+
+            <Label text="+ NOVA VENDA" styleClass="card-title"
+                   style="-fx-font-size: 15px;"/>
+
+            <Label text="SELECIONAR CLIENTE" styleClass="field-label"/>
+            <ComboBox fx:id="cbCliente" maxWidth="Infinity"
+                      promptText="Selecione o cliente..."
+                      styleClass="combo-dark"/>
+
+            <Label text="SELECIONAR PRODUTO" styleClass="field-label"/>
+            <ComboBox fx:id="cbProduto" maxWidth="Infinity"
+                      promptText="Selecione o produto..."
+                      styleClass="combo-dark"/>
+
+            <Label text="QUANTIDADE" styleClass="field-label"/>
+            <TextField fx:id="txtQuantidade" promptText="1"
+                       maxWidth="Infinity" styleClass="text-field-dark"/>
+
+            <Label text="FORMA DE PAGAMENTO" styleClass="field-label"/>
+            <VBox spacing="8" style="-fx-background-color:#243447;-fx-background-radius:8;-fx-padding:12;">
+                <RadioButton fx:id="rbDinheiro" text="DINHEIRO"
+                             style="-fx-text-fill:white;-fx-font-weight:bold;"
+                             selected="true"/>
+                <RadioButton fx:id="rbCartao"   text="CARTAO DE CREDITO"
+                             style="-fx-text-fill:white;-fx-font-weight:bold;"/>
+                <RadioButton fx:id="rbPix"       text="PIX"
+                             style="-fx-text-fill:white;-fx-font-weight:bold;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="ADICIONAR AO CARRINHO"
+                    onAction="#adicionarItem"
+                    maxWidth="Infinity" styleClass="btn-secondary"
+                    style="-fx-padding:12;"/>
+        </VBox>
+
+        <!-- DIREITA: CARRINHO -->
+        <VBox styleClass="card" spacing="10" minWidth="320" maxWidth="380"
+              maxHeight="Infinity">
+
+            <Label text="RESUMO DO CARRINHO" styleClass="card-title"
+                   style="-fx-font-size:15px;"/>
+
+            <VBox styleClass="card-light" VBox.vgrow="ALWAYS" spacing="6">
+                <Label text="DETALHES DO PEDIDO"
+                       style="-fx-font-size:12px;-fx-font-weight:bold;"/>
+                <ListView fx:id="listaCarrinho" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color:transparent;"/>
+                <Button text="Remover item selecionado"
+                        onAction="#removerItem"
+                        maxWidth="Infinity" styleClass="btn-danger"
+                        style="-fx-font-size:11px;-fx-padding:6 12;"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="TOTAL" styleClass="card-title"
+                       style="-fx-font-size:18px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotal" text="R$ 0,00"
+                       style="-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#00bcd4;"/>
+            </HBox>
+
+            <Label fx:id="lblMsg" text="" wrapText="true"
+                   style="-fx-font-size:12px;"/>
+
+            <Button text="FINALIZAR VENDA"
+                    onAction="#finalizarVenda"
+                    maxWidth="Infinity" styleClass="btn-primary"
+                    style="-fx-background-color:#00bcd4;-fx-padding:14;-fx-font-size:14px;"/>
+        </VBox>
+    </HBox>
+</VBox>

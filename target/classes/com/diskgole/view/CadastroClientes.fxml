@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diskgole.controller.CadastroClientesController"
+      spacing="14" stylesheets="@/css/style.css"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <Label text="CADASTRAR CLIENTES" styleClass="page-title"/>
+    <Label text="Adicione novos clientes em seu cadastro" styleClass="page-subtitle"/>
+
+    <!-- FORM CARD -->
+    <VBox styleClass="card" spacing="6">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="👤" style="-fx-font-size: 32px; -fx-text-fill: #00bcd4;"/>
+            <VBox>
+                <Label text="DADOS DO CLIENTE" styleClass="card-title"/>
+                <Label text="Insira as informações do cliente abaixo"
+                       style="-fx-text-fill: #aaaaaa; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+
+        <Label text="NOME / RAZÃO SOCIAL" styleClass="field-label"/>
+        <TextField fx:id="txtNome" styleClass="text-field-dark"
+                   promptText="Nome completo ou razão social" maxWidth="Infinity"/>
+
+        <Label text="CPF / CNPJ" styleClass="field-label"/>
+        <TextField fx:id="txtCpfCnpj" styleClass="text-field-dark"
+                   promptText="000.000.000-00 ou 00.000.000/0001-00" maxWidth="Infinity"/>
+
+        <Label text="TELEFONE" styleClass="field-label"/>
+        <TextField fx:id="txtTelefone" styleClass="text-field-dark"
+                   promptText="(11) 99999-9999" maxWidth="Infinity"/>
+
+        <Label text="ENDEREÇO ENTREGA" styleClass="field-label"/>
+        <TextField fx:id="txtEndereco" styleClass="text-field-dark"
+                   promptText="Rua, número, bairro, cidade" maxWidth="Infinity"/>
+
+        <Label fx:id="lblMsg" text="" style="-fx-font-size: 12px; -fx-padding: 2 0 0 0;"/>
+
+        <HBox spacing="12" style="-fx-padding: 8 0 0 0;">
+            <Button text="CANCELAR / LIMPAR" styleClass="btn-secondary"
+                    onAction="#limpar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="SALVAR CLIENTE" styleClass="btn-primary"
+                    onAction="#salvar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+    </VBox>
+
+    <!-- BUSCA + AÇÕES -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBusca" styleClass="search-field"
+                   promptText="Buscar por nome ou CPF/CNPJ..." HBox.hgrow="ALWAYS"/>
+        <Button text="Buscar"     styleClass="btn-secondary" onAction="#buscar"/>
+        <Button text="Editar"     styleClass="btn-primary"   onAction="#alterar"/>
+        <Button text="Excluir"    styleClass="btn-danger"    onAction="#excluir"/>
+        <Button text="Listar todos" styleClass="btn-secondary" onAction="#listar"/>
+    </HBox>
+
+    <!-- TABELA -->
+    <TableView fx:id="tabelaClientes" VBox.vgrow="ALWAYS" styleClass="table-view"
+               maxWidth="Infinity">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"           prefWidth="50"/>
+            <TableColumn fx:id="colNome"     text="NOME / RAZÃO" prefWidth="260"/>
+            <TableColumn fx:id="colCpfCnpj"  text="CPF / CNPJ"   prefWidth="170"/>
+            <TableColumn fx:id="colTelefone" text="TELEFONE"      prefWidth="140"/>
+            <TableColumn fx:id="colEndereco" text="ENDEREÇO"      prefWidth="280"/>
+        </columns>
+        <placeholder><Label text="Nenhum cliente cadastrado ainda."/></placeholder>
+    </TableView>
+</VBox>
